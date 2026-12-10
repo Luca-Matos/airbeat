@@ -196,8 +196,8 @@ Multiusuário, ranking, login, pedal de bumbo, MIDI, baquetas reais, leitura de 
 
 ## Estado atual (atualizar a cada sessão de trabalho)
 
-Última atualização: 25/11/2026, noite. Próxima entrega: Fase 3, 26/11 (aplicação prévia). Depois: Reunião
-de Controle de 10/12 (completar e testar; congelamento de funcionalidades).
+Última atualização: 09/12/2026, noite. Próxima entrega: Reunião de Controle de 10/12 (completar e testar;
+congelamento de funcionalidades). Depois: Fase 4, 17/12.
 
 ### Feito
 
@@ -217,14 +217,19 @@ de Controle de 10/12 (completar e testar; congelamento de funcionalidades).
   - #20 tela de lição (alvos que descem, Perfeito/Bom/Errou), resultado e melhor nota salva.
   - #21 calibragem de latência (etapa de ritmo): 16 golpes a 80 BPM, mediana, salva por entrada (câmera/toque).
 
+- [~] Pedidos da professora, 09/12 (PRs #22 a #24, mesclados com autorização do Luca, sem revisão de outra
+      pessoa): chimbal e prato trocados de lado e peças mais afastadas (layout v5); cinco lições lentas (60 BPM,
+      um golpe por vez); janelas de 90/200 ms; alvos 3 s antes. 182 testes e Chrome headless; falta o teste
+      manual (roteiro de 09/12 em `docs/TESTES.md`).
+
 ### Configuração atual da detecção (5 rodadas de teste em 17/11; ver `docs/TESTES.md`)
 
 Baqueta do pulso até a ponta do dedão, mão em joinha (`HIT.controlPoint = 'thumb'`, `thumbReach` 0,95).
 Modo `stroke`: velocidade medida em ≥ 30 ms; a descida começa em 0,3/s e toca se for rápida (0,8/s) ou com
 curso de 3% da tela; toca ao parar dentro de uma peça ainda não alcançada; predição de 40 ms; rearme por subida
-de 3% ou prazo de 250 ms; intervalo mínimo de 100 ms. Layout v4 (#17): chimbal (0,20; 0,30), caixa (0,35; 0,68),
-bumbo-pad (0,50; 0,70), tom (0,65; 0,68), prato (0,80; 0,30), raio 0,15. O bumbo não pode descer além de ~0,74
-(o pulso sai da imagem na joinha).
+de 3% ou prazo de 250 ms; intervalo mínimo de 100 ms. Layout v5: prato (0,15; 0,25), caixa (0,31; 0,72),
+bumbo-pad (0,50; 0,74), tom (0,69; 0,72), chimbal (0,85; 0,25), raio 0,15. O bumbo não pode descer além de
+0,74 (o pulso sai da imagem na joinha).
 
 Testado e descartado (não repetir sem dado novo): exigir 2 quadros de descida (perde golpes reais curtos a
 30 FPS); contar o curso desde o topo do movimento (cria duplos); bumbo no pé da tela (pulso sai da imagem).
@@ -236,30 +241,30 @@ Golpe e clique são comparados no instante OUVIDO: `engine.heardTimeAt(perfMs)` 
 clique foi agendado; a calibragem mede o que sobra (detecção + pessoa). Golpes por câmera usam `hit.t` (relógio
 dos quadros); por toque, `performance.now()`.
 
-### Pendente para 26/11
+### Pendente para 10/12
 
-- [ ] Luigi revisa e mescla #16 (docs) e #17 a #21, na ordem.
-- [ ] Roteiro de 26/11 em `docs/TESTES.md`: layout v4, toque no celular, calibragem 2×, lições 1 a 3, pessoa
-      nova completando a lição 1, celulares, vazamento.
-- [ ] Aplicar `docs/projeto/alteracoes-documentos-19-11.md` e depois `alteracoes-documentos-26-11.md` (XRD 1.2,
-      Mudança 4 no Plano, Trello). Confirmar a Mudança 4 com o grupo.
-- [ ] PC 2 do Luigi em `docs/TESTES.md` (ainda pendente desde 19/11).
-- [ ] Wireframes (atrasados) e slides da Apresentação 3.
+- [ ] Roteiro de 09/12 em `docs/TESTES.md` (alcance do prato e do chimbal é o maior risco).
+- [ ] Aplicar `docs/projeto/alteracoes-documentos-19-11.md`, `-26-11.md` e `-09-12.md` (XRD 1.3, Mudanças 4 a 6,
+      Trello). Confirmar as mudanças com o grupo.
+- [ ] Sem registro em `docs/TESTES.md`: roteiro de 26/11, PC 2 do Luigi, celulares.
+- [ ] Teste de precisão com luz e fundo variados; usabilidade com 5 a 8 pessoas e SUS (roteiro de [seu nome]).
+- [ ] Wireframes; avaliação por pares.
 
-### Depois de 26/11 (até 10/12)
+### Depois de 10/12 (só correção de bug e documentação)
 
-1. Corrigir o que o teste de 26/11 achar (prioridade sobre funcionalidade nova).
-2. Calibragem do movimento (etapas de tremor e movimento de `docs/projeto/plano-calibracao.md`; Mudança 4).
-3. Lições 4 e 5; teste de precisão com luz e fundo variados; usabilidade com SUS (roteiro de [seu nome]).
-4. Fixtures: cortar `~/Downloads/airbeat-landmarks-2026-11-17-23-29-00.json` (tom 17–32 s, bumbo 32–47 s,
+1. Corrigir o que os testes acharem.
+2. Fixtures: cortar `~/Downloads/airbeat-landmarks-2026-11-17-23-29-00.json` (tom 17–32 s, bumbo 32–47 s,
    caixa 47–62 s, chimbal 62–79 s) em 4 arquivos com `expected` em `tests/fixtures/`.
+3. XRD final, licenças, slides e ensaio.
 
 ### Decisões
 
 - Tomadas: Canvas 2D (17/11); celulares na Fase 3 (17/11); calibragem com etapa de movimento (17/11); layout v4
   pela sugestão da professora (19/11, aplicado em 25/11); calibragem obrigatória na 1ª lição, com "Pular" (25/11);
-  sem ajuste por mão nesta versão (25/11).
-- Proposta, a confirmar com o grupo: Mudança 4 (só a calibragem de latência na Fase 3; movimento em 10/12).
+  sem ajuste por mão nesta versão (25/11); lições lentas,
+  layout v5 e sem calibragem do movimento nesta versão (09/12).
+- A confirmar com o grupo: Mudanças 4 (calibragem em duas partes), 5 (lições mais fáceis) e 6 (sem calibragem
+  do movimento).
 
 ### Avisos
 
