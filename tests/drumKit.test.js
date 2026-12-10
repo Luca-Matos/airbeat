@@ -92,7 +92,7 @@ describe('pieceAt', () => {
     }
   });
 
-  it('chimbal e prato ficam no alto, inteiros acima da caixa e do tom (layout v4)', () => {
+  it('chimbal e prato ficam no alto, inteiros acima da caixa e do tom (layout v5)', () => {
     for (const [w, h] of [
       [1280, 720],
       [1920, 1080],
@@ -114,9 +114,14 @@ describe('pieceAt', () => {
     expect(snare.hh * 480).toBeCloseTo(DRUM_KIT.radius * 480, 6);
   });
 
-  it('chimbal e prato ficam ao alcance (fora dos 20% das bordas) e são maiores', () => {
-    expect(byId.hihat.cx).toBeGreaterThanOrEqual(0.2);
-    expect(byId.crash.cx).toBeLessThanOrEqual(0.8);
+  it('prato à esquerda e chimbal à direita, nas pontas (layout v5)', () => {
+    expect(byId.crash.cx).toBeLessThan(byId.snare.cx);
+    expect(byId.hihat.cx).toBeGreaterThan(byId.tom.cx);
+  });
+
+  it('chimbal e prato ficam ao alcance (fora dos 15% das bordas) e são maiores', () => {
+    expect(byId.crash.cx).toBeGreaterThanOrEqual(0.15);
+    expect(byId.hihat.cx).toBeLessThanOrEqual(0.85);
     expect(byId.hihat.hw).toBeGreaterThan(byId.snare.hw);
     expect(byId.crash.hw).toBeGreaterThan(byId.snare.hw);
   });
