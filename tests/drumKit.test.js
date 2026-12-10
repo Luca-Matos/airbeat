@@ -109,6 +109,24 @@ describe('pieceAt', () => {
     }
   });
 
+  it('descer do alto até o centro da caixa ou do tom não cruza um prato', () => {
+    for (const [w, h] of [
+      [1896, 926],
+      [1280, 720],
+      [1280, 960],
+      [390, 844],
+    ]) {
+      const kit = layoutKit(w, h);
+      for (const id of ['snare', 'tom']) {
+        const piece = kit.find((p) => p.id === id);
+        for (let y = 0; y <= piece.cy; y += 0.01) {
+          const under = pieceAt(kit, { x: piece.cx, y });
+          expect([null, id], `${id} em ${w}x${h}, y ${y.toFixed(2)}`).toContain(under);
+        }
+      }
+    }
+  });
+
   it('em tela 4:3 o teto pela largura não encolhe as peças', () => {
     const [snare] = layoutKit(640, 480).filter((p) => p.id === 'snare');
     expect(snare.hh * 480).toBeCloseTo(DRUM_KIT.radius * 480, 6);

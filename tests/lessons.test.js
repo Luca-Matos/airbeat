@@ -5,6 +5,7 @@ import {
   calibrationLesson,
   countInNumber,
   planSession,
+  targetPose,
 } from '../src/lessonPlan.js';
 import { LESSONS } from '../src/lessons/lessons.js';
 
@@ -112,6 +113,24 @@ describe('approachingTargets', () => {
     expect(approachingTargets(targets, 10.2, 1, 0.1, none).map((i) => i.target.id)).toEqual([1]);
     const items = approachingTargets(targets, 11.05, 1, 0.1, (id) => id === 1);
     expect(items.map((i) => i.target.id)).toEqual([2]);
+  });
+});
+
+describe('targetPose', () => {
+  const piece = { cy: 0.72, hh: 0.15 };
+
+  it('aparece pequeno e inteiro no alto da tela e termina em cima da peça', () => {
+    const start = targetPose(piece, 0, 0.5);
+    expect(start.scale).toBe(0.5);
+    expect(start.cy - piece.hh * start.scale).toBeCloseTo(0);
+    expect(targetPose(piece, 1, 0.5)).toEqual({ cy: piece.cy, scale: 1 });
+  });
+
+  it('nas peças de cima também desce, sem sair da tela', () => {
+    const cymbal = { cy: 0.22, hh: 0.165 };
+    const start = targetPose(cymbal, 0, 0.5);
+    expect(start.cy).toBeGreaterThan(0);
+    expect(start.cy).toBeLessThan(cymbal.cy);
   });
 });
 
