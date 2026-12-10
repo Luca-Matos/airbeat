@@ -231,6 +231,10 @@ de 3% ou prazo de 250 ms; intervalo mínimo de 100 ms. Layout v5: prato (0,15; 0
 bumbo-pad (0,50; 0,74), tom (0,69; 0,72), chimbal (0,85; 0,25), raio 0,15. O bumbo não pode descer além de
 0,74 (o pulso sai da imagem na joinha).
 
+Golpe de lado (10/12): prato e chimbal também tocam quando a baqueta entra neles a 0,8/s ou mais, em qualquer
+direção (`HIT.sidePieces`, `sideVelocity`, `sideRepeatMs` 400 ms). Caixa, tom e bumbo só por descida. Falta
+validar na câmera. Adiado: aumentar a área de acerto dos pratos (folga de 1,15 para 1,25).
+
 Testado e descartado (não repetir sem dado novo): exigir 2 quadros de descida (perde golpes reais curtos a
 30 FPS); contar o curso desde o topo do movimento (cria duplos); bumbo no pé da tela (pulso sai da imagem).
 

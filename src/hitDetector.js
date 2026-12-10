@@ -9,6 +9,9 @@
 // - 'velocity': só toca se a velocidade no próprio quadro dentro da peça passar do
 //   limiar (versão 1; na gravação de 17/11 só a parte de cima das peças funcionava).
 // - 'lowestPoint': toca no fim da descida, na peça sob o ponto mais baixo.
+//
+// Exceção: nas peças de `sidePieces` (pratos) também vale o golpe de lado, que é entrar
+// na peça com velocidade em qualquer direção.
 import { HIT } from './config.js';
 
 /** @typedef {{ x: number, y: number }} Point2 */
@@ -42,6 +45,18 @@ export function createHitDetector({ pieceAt, config = {} }) {
   }
 
   /**
+   * Golpe de lado: a baqueta acabou de entrar numa peça de sidePieces, depressa.
+   * @param {any} s
+   * @param {string | null} before peça sob a baqueta no quadro anterior
+   * @param {number} t
+   */
+  function sideEntry(s, before, t) {
+    if (!s.pieceId || s.pieceId === before || !cfg.sidePieces.includes(s.pieceId)) return false;
+    if (s.pieceId === s.lastHitPiece && t - s.lastHitAt < cfg.sideRepeatMs) return false;
+    return Math.hypot(s.vx, s.vy) >= cfg.sideVelocity;
+  }
+
+  /**
    * @param {any} s estado da mão
    * @param {string} pieceId
    * @param {number} t
@@ -50,6 +65,7 @@ export function createHitDetector({ pieceAt, config = {} }) {
   function fire(s, pieceId, t, out) {
     out.push({ handId: s.id, pieceId, t, velocity: s.stroke?.peakVy ?? s.vy });
     s.lastHitAt = t;
+    s.lastHitPiece = pieceId;
     if (s.stroke) s.stroke.used = true;
     // Rearme: o próximo golpe só começa depois que a baqueta subir rearmRise acima do
     // ponto mais baixo alcançado depois deste. Tremor no fundo do golpe não sobe tanto.
@@ -90,10 +106,11 @@ export function createHitDetector({ pieceAt, config = {} }) {
   /**
    * @param {any} s
    * @param {{ x: number, y: number }} prev posição no quadro anterior
+   * @param {string | null} before peça sob a baqueta no quadro anterior
    * @param {number} t
    * @param {HitEvent[]} hits
    */
-  function step(s, prev, t, hits) {
+  function step(s, prev, before, t, hits) {
     const cooled = t - s.lastHitAt >= cfg.minIntervalMs;
 
     if (cfg.mode === 'velocity') {
@@ -102,7 +119,6 @@ export function createHitDetector({ pieceAt, config = {} }) {
         s.armed = true;
       if (s.armed && s.pieceId && s.vy >= cfg.fastVelocity && cooled) {
         fire(s, s.pieceId, t, hits);
-        s.lastHitPiece = s.pieceId;
         s.armed = false;
       }
       return;
@@ -116,6 +132,11 @@ export function createHitDetector({ pieceAt, config = {} }) {
       if (s.point.y <= s.lowestSinceHit - cfg.rearmRise || t - s.lastHitAt >= cfg.rearmMaxMs) {
         s.needsRise = false;
       }
+    }
+
+    if (!s.needsRise && cooled && sideEntry(s, before, t)) {
+      fire(s, s.pieceId, t, hits);
+      return;
     }
 
     // Começo e fim da descida. O fim usa um limiar baixo (histerese): a mão freando
@@ -207,8 +228,9 @@ export function createHitDetector({ pieceAt, config = {} }) {
       ({ vx: s.vx, vy: s.vy } = velocity(s, t));
       s.hist.push({ t, x: cur.x, y: cur.y });
       while (s.hist.length && t - s.hist[0].t > HISTORY_MS) s.hist.shift();
+      const before = s.pieceId;
       s.pieceId = zoneOf(prev, cur);
-      step(s, prev, t, hits);
+      step(s, prev, before, t, hits);
     }
     return hits;
   }

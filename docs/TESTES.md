@@ -118,6 +118,14 @@ Recarregue a página sem cache (Ctrl+Shift+R).
 | 4     |      |            |
 | 5     |      |            |
 
+## Golpe de lado nos pratos (10/12)
+
+Modo livre com a câmera.
+
+1. Saindo da caixa, 10 golpes de lado no prato; saindo do tom, 10 no chimbal. Quantos tocaram?
+2. 10 golpes de cima em cada um. Algum soou duas vezes?
+3. Toque caixa, tom e bumbo por 1 minuto. Algum prato tocou sem querer?
+
 ## Medições de desempenho (Reunião de Controle de 19/11)
 
 Critério da etapa: medir FPS e latência em 2 computadores (celulares adiados para a Fase 3, decisão de

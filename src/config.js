@@ -147,6 +147,23 @@ export const HIT = {
   /** Se dois quadros da mesma mão estão mais distantes que isso (ms), a velocidade recomeça do zero. */
   maxFrameGapMs: 150,
   /**
+   * Peças que também aceitam golpe de lado: tocam quando a baqueta ENTRA nelas com
+   * velocidade, em qualquer direção. Quem sai da caixa para um prato chega de lado e
+   * subindo, sem descida (pedido de 10/12). Só os pratos: estão nos cantos de cima, fora
+   * do caminho entre as outras peças.
+   */
+  sidePieces: ['hihat', 'crash'],
+  /**
+   * Velocidade mínima (unidades de palco/s, em qualquer direção) para o golpe de lado.
+   * A mesma de um golpe rápido: levar a mão devagar até o prato não toca. Validar na câmera.
+   */
+  sideVelocity: 0.8,
+  /**
+   * Tempo, em ms, depois de tocar um prato em que entrar nele de lado não toca de novo.
+   * Evita o duplo de quem bate de cima, passa por baixo do prato e volta.
+   */
+  sideRepeatMs: 400,
+  /**
    * Peso do quadro novo na média móvel exponencial da posição (0 a 1).
    * 1 = sem suavização. Suavizar reduz tremor mas atrasa o golpe; começar sem e medir.
    */
