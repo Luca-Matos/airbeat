@@ -21,44 +21,89 @@
  * @property {LessonNote[]} pattern
  */
 
+/**
+ * Um compasso em que cada nota vem com sua dica de mão.
+ * @param {[number, string, ('D' | 'E')?][]} notes [tempo, peça, mão]
+ * @returns {LessonNote[]}
+ */
+const bar = (notes) =>
+  notes.map(([beat, piece, hand]) => ({ beat, piece, ...(hand ? { hand } : {}) }));
+
+// Progressão lenta (pedido da professora, 09/12): todas a 60 BPM, um golpe de cada vez e
+// no máximo um por segundo. Cada lição acrescenta uma coisa só.
 /** @type {Lesson[]} */
 export const LESSONS = [
   {
-    id: 'pulso',
+    id: 'pulso-lento',
     number: 1,
-    title: 'Pulso',
-    goal: 'Bata na caixa uma vez a cada clique, com qualquer mão.',
-    bpm: 70,
-    beatsPerBar: 4,
-    bars: 4,
-    pattern: [0, 1, 2, 3].map((beat) => ({ beat, piece: 'snare' })),
-  },
-  {
-    id: 'colcheias',
-    number: 2,
-    title: 'Colcheias alternadas',
-    goal: 'Duas batidas por clique na caixa, alternando as mãos: direita, esquerda.',
+    title: 'Primeiras batidas',
+    goal: 'Bata na caixa um clique sim, outro não, com qualquer mão.',
     bpm: 60,
     beatsPerBar: 4,
     bars: 4,
-    pattern: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].map((beat, i) => ({
-      beat,
-      piece: 'snare',
-      hand: /** @type {'D' | 'E'} */ (i % 2 === 0 ? 'D' : 'E'),
-    })),
+    pattern: bar([
+      [0, 'snare'],
+      [2, 'snare'],
+    ]),
   },
   {
-    id: 'chimbal-caixa',
-    number: 3,
-    title: 'Chimbal e caixa',
-    goal: 'Chimbal em todos os cliques e, junto com ele, caixa no 2 e no 4.',
-    bpm: 65,
+    id: 'pulso',
+    number: 2,
+    title: 'Pulso',
+    goal: 'Bata na caixa uma vez a cada clique, com qualquer mão.',
+    bpm: 60,
     beatsPerBar: 4,
     bars: 4,
-    pattern: [
-      ...[0, 1, 2, 3].map((beat) => ({ beat, piece: 'hihat' })),
-      { beat: 1, piece: 'snare' },
-      { beat: 3, piece: 'snare' },
-    ],
+    pattern: bar([
+      [0, 'snare'],
+      [1, 'snare'],
+      [2, 'snare'],
+      [3, 'snare'],
+    ]),
+  },
+  {
+    id: 'duas-maos',
+    number: 3,
+    title: 'Duas mãos',
+    goal: 'Um golpe por clique, revezando: caixa com a esquerda, tom com a direita.',
+    bpm: 60,
+    beatsPerBar: 4,
+    bars: 4,
+    pattern: bar([
+      [0, 'snare', 'E'],
+      [1, 'tom', 'D'],
+      [2, 'snare', 'E'],
+      [3, 'tom', 'D'],
+    ]),
+  },
+  {
+    id: 'caixa-chimbal',
+    number: 4,
+    title: 'Caixa e chimbal',
+    goal: 'Um golpe por clique, revezando: caixa embaixo (esquerda), chimbal no alto (direita).',
+    bpm: 60,
+    beatsPerBar: 4,
+    bars: 4,
+    pattern: bar([
+      [0, 'snare', 'E'],
+      [1, 'hihat', 'D'],
+      [2, 'snare', 'E'],
+      [3, 'hihat', 'D'],
+    ]),
+  },
+  {
+    id: 'primeiro-groove',
+    number: 5,
+    title: 'Primeiro ritmo',
+    goal: 'Um golpe por clique, revezando: bumbo no meio e caixa.',
+    bpm: 60,
+    beatsPerBar: 4,
+    bars: 4,
+    pattern: bar([
+      [0, 'kick', 'D'],
+      [1, 'snare', 'E'],
+      [2, 'kick', 'D'],
+      [3, 'snare', 'E'],
+    ]),
   },
 ];

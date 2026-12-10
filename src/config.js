@@ -456,13 +456,14 @@ export const DEBUG = {
 
 /**
  * Nota de precisão (src/scoring.js). Diferença = horário do golpe - horário em que o clique
- * do alvo é OUVIDO - deslocamento da calibragem. Valores iniciais do XRD, ajustar nos testes.
+ * do alvo é OUVIDO - deslocamento da calibragem. O XRD começava em 50 e 100 ms; abertas para
+ * 90 e 200 em 09/12 porque as lições estavam difíceis demais para iniciantes.
  */
 export const SCORING = {
   /** Até esta diferença, em ms (para mais ou para menos), o golpe é "perfeito". */
-  perfectMs: 50,
+  perfectMs: 90,
   /** Até esta diferença, em ms, é "bom". Além dela o golpe não conta para o alvo. */
-  goodMs: 100,
+  goodMs: 200,
   /** Peso de um "bom" na nota (o perfeito vale 1). */
   goodWeight: 0.5,
   /** Abaixo desta tendência média, em ms, não vale dizer "adiantado" ou "atrasado". */
