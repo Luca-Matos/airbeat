@@ -87,6 +87,37 @@ Ordem de mesclagem: #17 → #18 → #19 → #20 → #21 (cada um tem como base o
 a branch de um PR mesclado, troque a base do próximo para `main` (`gh pr edit <n> --base main`);
 senão o GitHub fecha o PR seguinte (aconteceu com o #6 em 17/11).
 
+## Roteiro de 09/12 (ajustes da professora)
+
+Cerca de 10 minutos, no link publicado (https://luca-matos.github.io/airbeat/), com a câmera.
+Recarregue a página sem cache (Ctrl+Shift+R).
+
+1. **Alcance.** Modo livre, mão em joinha, a ~1 m. 10 golpes em cada peça. Anote quantos tocaram,
+   principalmente no prato e no chimbal (agora mais perto das bordas e mais altos). O pulso
+   continua aparecendo ao bater no bumbo?
+2. **Toque sem querer.** Erga a mão bem alto e desça na caixa 10 vezes; depois no tom. O prato ou o
+   chimbal tocaram no caminho?
+3. **Lições.** Faça as lições 1 a 5, uma vez cada. Anote a nota e quais pareceram difíceis.
+4. **Alvos.** Dá tempo de ver qual é a próxima peça antes de bater? O contorno encaixa junto com o
+   clique que se ouve?
+5. **Pessoa nova.** Alguém que nunca viu o app faz a lição 1 e a 2 sem explicação. Anote onde travou.
+
+| Peça    | Golpes que tocaram (de 10) |
+| ------- | -------------------------- |
+| Prato   |                            |
+| Chimbal |                            |
+| Caixa   |                            |
+| Tom     |                            |
+| Bumbo   |                            |
+
+| Lição | Nota | Observação |
+| ----- | ---- | ---------- |
+| 1     |      |            |
+| 2     |      |            |
+| 3     |      |            |
+| 4     |      |            |
+| 5     |      |            |
+
 ## Medições de desempenho (Reunião de Controle de 19/11)
 
 Critério da etapa: medir FPS e latência em 2 computadores (celulares adiados para a Fase 3, decisão de
