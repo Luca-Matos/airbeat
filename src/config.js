@@ -322,7 +322,7 @@ export const HAND_STYLE = {
 
 /**
  * Bateria: 5 peças em unidades de palco (0 a 1 da área visível). No espelho, a mão esquerda
- * do usuário aparece à esquerda, então o chimbal fica à esquerda e o prato à direita.
+ * do usuário aparece à esquerda: o prato fica à esquerda e o chimbal à direita (layout v5).
  *
  * Layout v2 (gravações de 17/11, 136 s mirando com o dedão):
  * - O dedão passou só ~2% do tempo em x < 0,2: o chimbal em 0,14 estava fora do alcance.
@@ -339,21 +339,26 @@ export const HAND_STYLE = {
  * chimbal e prato bem no alto, como numa bateria real; caixa, tom e bumbo um pouco mais baixos.
  * Limite para descer: na joinha o pulso fica ~0,26 abaixo do dedão, então o bumbo (0,70) é o
  * mais baixo que dá sem o pulso sair da tela (ver o teste do bumbo). Validar com 20 golpes por peça.
+ *
+ * Layout v5 (pedido da professora, aplicado em 09/12): chimbal e prato trocados de lado, para a
+ * montagem ficar mais fiel, e tudo mais afastado: os de cima mais altos (0,22) e mais para as
+ * bordas; caixa e tom mais baixos e abertos; bumbo no limite de baixo (0,74). Falta validar o
+ * alcance: em 17/11 a mão passava pouco além de x 0,2.
  * Paleta provisória (cartão "Definir paleta"): cores saturadas e bem distintas.
  */
 export const DRUM_KIT = {
   pieces: [
     // prettier-ignore
-    { id: 'hihat', label: 'Chimbal', sound: 'hihat', color: '#ffd23f', shape: 'circle', x: 0.2, y: 0.3, size: 1.1 },
+    { id: 'hihat', label: 'Chimbal', sound: 'hihat', color: '#ffd23f', shape: 'circle', x: 0.83, y: 0.22, size: 1.1 },
     // prettier-ignore
-    { id: 'snare', label: 'Caixa', sound: 'snare', color: '#ff5c5c', shape: 'circle', x: 0.35, y: 0.68 },
+    { id: 'snare', label: 'Caixa', sound: 'snare', color: '#ff5c5c', shape: 'circle', x: 0.3, y: 0.72 },
     // prettier-ignore
-    { id: 'tom', label: 'Tom', sound: 'tom', color: '#3ddc97', shape: 'circle', x: 0.65, y: 0.68 },
+    { id: 'tom', label: 'Tom', sound: 'tom', color: '#3ddc97', shape: 'circle', x: 0.7, y: 0.72 },
     // prettier-ignore
-    { id: 'crash', label: 'Prato', sound: 'crash', color: '#4dabf7', shape: 'circle', x: 0.8, y: 0.3, size: 1.1 },
+    { id: 'crash', label: 'Prato', sound: 'crash', color: '#4dabf7', shape: 'circle', x: 0.17, y: 0.22, size: 1.1 },
     // Retângulo: x/y são o centro, w/h a largura e a altura.
     // prettier-ignore
-    { id: 'kick', label: 'Bumbo', sound: 'kick', color: '#b388ff', shape: 'rect', x: 0.5, y: 0.7, w: 0.12, h: 0.22 },
+    { id: 'kick', label: 'Bumbo', sound: 'kick', color: '#b388ff', shape: 'rect', x: 0.5, y: 0.74, w: 0.12, h: 0.22 },
   ],
   /** Raio das peças redondas, em fração do menor lado do palco (fica redonda em qualquer tela). */
   radius: 0.15,
