@@ -92,6 +92,22 @@ export function approachingTargets(targets, now, approachSec, lingerSec, isJudge
 }
 
 /**
+ * Onde e de que tamanho desenhar um alvo. Ele aparece pequeno, inteiro, no alto da tela (assim
+ * é visível desde o começo, mesmo nas peças de cima) e desce crescendo até cobrir a peça.
+ * @param {{ cy: number, hh: number }} piece unidades de palco
+ * @param {number} progress 0 (acabou de aparecer) a 1 (hora do golpe)
+ * @param {number} startScale tamanho inicial (1 = o da peça)
+ * @returns {{ cy: number, scale: number }}
+ */
+export function targetPose(piece, progress, startScale) {
+  const startY = piece.hh * startScale;
+  return {
+    cy: startY + (piece.cy - startY) * progress,
+    scale: startScale + (1 - startScale) * progress,
+  };
+}
+
+/**
  * A lição de calibragem: um alvo por tempo, numa peça só (sem desenho de alvo; guiada pelo som).
  * @param {{ bpm: number, beats: number, piece: string }} cal CALIBRATION
  * @returns {import('./lessons/lessons.js').Lesson}

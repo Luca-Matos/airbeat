@@ -378,7 +378,7 @@ function updateLesson(view) {
     SCORING.goodMs / 1000,
     (id) => run.judge.resultOf(id) !== null,
   );
-  drawTargets(ctx, pieces, view, items, LESSON.approachRadii);
+  drawTargets(ctx, pieces, view, items, LESSON.approachStartScale);
   drawFeedback(ctx, pieces, view, run.feedback, perfNow, LESSON.feedbackMs);
   const count = countInNumber(run.plan, now);
   if (count) setHint(`${count}…`);

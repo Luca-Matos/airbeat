@@ -341,21 +341,22 @@ export const HAND_STYLE = {
  * mais baixo que dá sem o pulso sair da tela (ver o teste do bumbo). Validar com 20 golpes por peça.
  *
  * Layout v5 (pedido da professora, aplicado em 09/12): chimbal e prato trocados de lado, para a
- * montagem ficar mais fiel, e tudo mais afastado: os de cima mais altos (0,22) e mais para as
- * bordas; caixa e tom mais baixos e abertos; bumbo no limite de baixo (0,74). Falta validar o
- * alcance: em 17/11 a mão passava pouco além de x 0,2.
+ * montagem ficar mais fiel, e tudo mais afastado: os de cima mais altos (0,25; acima disso
+ * ficavam sob a barra do metrônomo) e mais para as bordas (0,15 e 0,85), o suficiente para a
+ * descida até a caixa ou o tom não cruzar um prato; caixa e tom mais baixos e abertos; bumbo no
+ * limite de baixo (0,74). Falta validar o alcance: em 17/11 a mão passava pouco além de x 0,2.
  * Paleta provisória (cartão "Definir paleta"): cores saturadas e bem distintas.
  */
 export const DRUM_KIT = {
   pieces: [
     // prettier-ignore
-    { id: 'hihat', label: 'Chimbal', sound: 'hihat', color: '#ffd23f', shape: 'circle', x: 0.83, y: 0.22, size: 1.1 },
+    { id: 'hihat', label: 'Chimbal', sound: 'hihat', color: '#ffd23f', shape: 'circle', x: 0.85, y: 0.25, size: 1.1 },
     // prettier-ignore
-    { id: 'snare', label: 'Caixa', sound: 'snare', color: '#ff5c5c', shape: 'circle', x: 0.3, y: 0.72 },
+    { id: 'snare', label: 'Caixa', sound: 'snare', color: '#ff5c5c', shape: 'circle', x: 0.31, y: 0.72 },
     // prettier-ignore
-    { id: 'tom', label: 'Tom', sound: 'tom', color: '#3ddc97', shape: 'circle', x: 0.7, y: 0.72 },
+    { id: 'tom', label: 'Tom', sound: 'tom', color: '#3ddc97', shape: 'circle', x: 0.69, y: 0.72 },
     // prettier-ignore
-    { id: 'crash', label: 'Prato', sound: 'crash', color: '#4dabf7', shape: 'circle', x: 0.17, y: 0.22, size: 1.1 },
+    { id: 'crash', label: 'Prato', sound: 'crash', color: '#4dabf7', shape: 'circle', x: 0.15, y: 0.25, size: 1.1 },
     // Retângulo: x/y são o centro, w/h a largura e a altura.
     // prettier-ignore
     { id: 'kick', label: 'Bumbo', sound: 'kick', color: '#b388ff', shape: 'rect', x: 0.5, y: 0.74, w: 0.12, h: 0.22 },
@@ -497,13 +498,16 @@ export const LESSON = {
   countInBeats: 4,
   /** Espera, em ms, entre apertar o botão e a primeira batida da contagem. */
   leadInMs: 800,
-  /** Com quanta antecedência, em ms, o alvo aparece e começa a descer até a peça. */
-  approachMs: 1600,
   /**
-   * De que altura o alvo desce, em raios da peça acima do centro dela. Com 3, o alvo da caixa
-   * passava por cima do chimbal no layout v4 e confundia.
+   * Com quanta antecedência, em ms, o alvo aparece e começa a descer até a peça. Era 1600;
+   * dobrado em 09/12 para dar tempo de pensar (pedido da professora). A 60 BPM, são 3 cliques.
    */
-  approachRadii: 2,
+  approachMs: 3000,
+  /**
+   * Tamanho do alvo quando aparece no alto da tela (1 = tamanho da peça). Ele cresce até 1 na
+   * hora do golpe, o que diferencia o próximo alvo dos que vêm depois.
+   */
+  approachStartScale: 0.5,
   /** Quanto tempo, em ms, o texto "Perfeito/Bom/Errou" fica sobre a peça. */
   feedbackMs: 600,
 };

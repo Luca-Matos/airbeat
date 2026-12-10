@@ -1,5 +1,6 @@
 // Desenho no canvas sobre o vídeo. toScreen é o ÚNICO lugar que converte
 // coordenadas normalizadas da câmera em pixels de tela, incluindo o espelho.
+import { targetPose } from './lessonPlan.js';
 import { HAND_STYLE, KIT_STYLE, LESSON_STYLE } from './config.js';
 import { HAND_CONNECTIONS } from './landmarks.js';
 
@@ -180,17 +181,19 @@ function piecePath(ctx, shape, cx, cy, hw, hh) {
  * @param {import('./drumKit.js').KitPiece[]} pieces
  * @param {View} view
  * @param {{ target: { pieceId: string, hand?: string }, progress: number }[]} items
- * @param {number} approachRadii de quantos raios acima do centro o alvo sai
+ * @param {number} startScale tamanho do alvo quando aparece (1 = o da peça)
  */
-export function drawTargets(ctx, pieces, view, items, approachRadii) {
+export function drawTargets(ctx, pieces, view, items, startScale) {
   ctx.save();
-  for (const { target, progress } of items) {
+  // De trás para frente: o alvo que chega primeiro fica desenhado por cima.
+  for (const { target, progress } of [...items].reverse()) {
     const piece = pieces.find((p) => p.id === target.pieceId);
     if (!piece) continue;
-    const hw = piece.hw * view.width;
-    const hh = piece.hh * view.height;
+    const pose = targetPose(piece, progress, startScale);
+    const hw = piece.hw * view.width * pose.scale;
+    const hh = piece.hh * view.height * pose.scale;
     const cx = piece.cx * view.width;
-    const cy = piece.cy * view.height - (1 - progress) * approachRadii * hh;
+    const cy = pose.cy * view.height;
     piecePath(ctx, piece.shape, cx, cy, hw, hh);
     ctx.globalAlpha = 0.35 + 0.65 * progress;
     ctx.lineWidth = LESSON_STYLE.targetLineWidth;
