@@ -11,8 +11,8 @@ import { LESSONS } from '../src/lessons/lessons.js';
 const pieceIds = new Set(DRUM_KIT.pieces.map((p) => p.id));
 
 describe('lições (dados)', () => {
-  it('há as lições 1 a 3, em ordem, com ids únicos', () => {
-    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3]);
+  it('há as lições 1 a 5, em ordem, com ids únicos', () => {
+    expect(LESSONS.map((l) => l.number)).toEqual([1, 2, 3, 4, 5]);
     expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length);
   });
 
@@ -32,8 +32,23 @@ describe('lições (dados)', () => {
   });
 });
 
+describe('progressão para iniciantes', () => {
+  it.each(LESSONS)('lição $number: um golpe de cada vez, no máximo um por segundo', (lesson) => {
+    const times = planSession(lesson, 0).targets.map((t) => t.time);
+    for (let i = 1; i < times.length; i++) {
+      expect(times[i] - times[i - 1]).toBeGreaterThanOrEqual(1 - 1e-9);
+    }
+  });
+
+  it('a primeira lição tem metade dos golpes da segunda', () => {
+    expect(planSession(LESSONS[0], 0).targets.length * 2).toBe(
+      planSession(LESSONS[1], 0).targets.length,
+    );
+  });
+});
+
 describe('planSession', () => {
-  const lesson = LESSONS[0];
+  const lesson = LESSONS[1];
 
   it('conta um compasso e depois põe um alvo por tempo, no relógio do áudio', () => {
     const plan = planSession(lesson, 10, { bpm: 60 });
@@ -51,16 +66,23 @@ describe('planSession', () => {
   });
 
   it('colcheias e notas juntas ficam em ordem e com ids sequenciais', () => {
-    const plan = planSession(LESSONS[2], 0, { bpm: 60 });
+    const mixed = {
+      ...lesson,
+      bars: 2,
+      pattern: [
+        { beat: 1, piece: 'snare' },
+        { beat: 0, piece: 'hihat' },
+        { beat: 0.5, piece: 'snare', hand: /** @type {'E'} */ ('E') },
+        { beat: 1, piece: 'hihat' },
+      ],
+    };
+    const plan = planSession(mixed, 0, { bpm: 60 });
     const times = plan.targets.map((t) => t.time);
     expect([...times].sort((a, b) => a - b)).toEqual(times);
     expect(plan.targets.map((t) => t.id)).toEqual(times.map((_, i) => i));
     const atBeat2 = plan.targets.filter((t) => t.time === 5).map((t) => t.pieceId);
     expect(atBeat2.sort()).toEqual(['hihat', 'snare']);
-    expect(planSession(LESSONS[1], 0, { bpm: 60 }).targets[1]).toMatchObject({
-      time: 4.5,
-      hand: 'E',
-    });
+    expect(plan.targets[1]).toMatchObject({ time: 4.5, hand: 'E' });
   });
 
   it('mostra 1, 2, 3, 4 só durante a contagem', () => {

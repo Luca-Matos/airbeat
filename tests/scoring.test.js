@@ -11,6 +11,9 @@ import {
 } from '../src/scoring.js';
 
 const target = (id, time, pieceId = 'snare') => ({ id, time, pieceId });
+// Janelas fixas: os testes do juiz não mudam quando os valores de config.js são ajustados.
+const windows = { ...SCORING, perfectMs: 50, goodMs: 100 };
+const judgeFor = (targets, options = {}) => createJudge(targets, { windows, ...options });
 
 describe('classify (fronteiras das janelas)', () => {
   it.each([
@@ -37,7 +40,7 @@ describe('median', () => {
 
 describe('createJudge', () => {
   it('casa cada golpe com o alvo mais próximo da mesma peça', () => {
-    const judge = createJudge([target(0, 1), target(1, 2)]);
+    const judge = judgeFor([target(0, 1), target(1, 2)]);
     expect(judge.hit('snare', 1.03)).toMatchObject({ grade: 'perfect', target: { id: 0 } });
     expect(judge.hit('snare', 1.93)).toMatchObject({ grade: 'good', target: { id: 1 } });
     expect(judge.hit('snare', 1.93)?.diffMs).toBeUndefined();
@@ -45,7 +48,7 @@ describe('createJudge', () => {
   });
 
   it('golpe na peça errada ou fora da janela é extra e não usa o alvo', () => {
-    const judge = createJudge([target(0, 1)]);
+    const judge = judgeFor([target(0, 1)]);
     expect(judge.hit('tom', 1)).toBeNull();
     expect(judge.hit('snare', 1.2)).toBeNull();
     expect(judge.resultOf(0)).toBeNull();
@@ -53,20 +56,20 @@ describe('createJudge', () => {
   });
 
   it('cada alvo aceita um golpe só (toque duplo não conta duas vezes)', () => {
-    const judge = createJudge([target(0, 1)]);
+    const judge = judgeFor([target(0, 1)]);
     judge.hit('snare', 1);
     expect(judge.hit('snare', 1.04)).toBeNull();
     expect(judge.summary()).toMatchObject({ perfect: 1, extras: 1, total: 1 });
   });
 
   it('alvos simultâneos em peças diferentes são julgados separados', () => {
-    const judge = createJudge([target(0, 1, 'hihat'), target(1, 1, 'snare')]);
+    const judge = judgeFor([target(0, 1, 'hihat'), target(1, 1, 'snare')]);
     expect(judge.hit('snare', 1.01)?.target.id).toBe(1);
     expect(judge.hit('hihat', 1.02)?.target.id).toBe(0);
   });
 
   it('alvo sem golpe vira "errou" só depois que a janela fecha', () => {
-    const judge = createJudge([target(0, 1), target(1, 2)]);
+    const judge = judgeFor([target(0, 1), target(1, 2)]);
     expect(judge.expire(1.09)).toEqual([]);
     const missed = judge.expire(1.2);
     expect(missed.map((m) => m.target.id)).toEqual([0]);
@@ -76,10 +79,10 @@ describe('createJudge', () => {
 
   it('desconta o deslocamento da calibragem', () => {
     // A pessoa + o sistema batem 80 ms depois do clique; calibrado, isso é perfeito.
-    const judge = createJudge([target(0, 1)], { offsetMs: 80 });
+    const judge = judgeFor([target(0, 1)], { offsetMs: 80 });
     expect(judge.hit('snare', 1.08)).toMatchObject({ grade: 'perfect' });
     expect(judge.hit('snare', 1.08)).toBeNull();
-    const late = createJudge([target(0, 1)], { offsetMs: 80 });
+    const late = judgeFor([target(0, 1)], { offsetMs: 80 });
     expect(late.expire(1.15)).toEqual([]);
     expect(late.expire(1.19)).toHaveLength(1);
   });
