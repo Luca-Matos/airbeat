@@ -179,6 +179,34 @@ Esperar 10 s parado e anotar as linhas "FPS · detecção", "câmera … · capt
 Dar ~20 golpes e anotar "atraso do golpe". Para a precisão, apertar Z, tocar 20 golpes por peça com o
 metrônomo (M) a 80 BPM e anotar os contadores.
 
+## Verificação automática de 15/12 (Claude Code, antes da entrega final)
+
+Só o que máquina consegue conferir. **Não** valida detecção de mãos, som nem latência.
+
+| Verificação                        | Resultado                                                                                                                        |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                     | Sem erros                                                                                                                        |
+| `npm test`                         | 197 testes em 21 arquivos (190 + 7 do cálculo do SUS)                                                                            |
+| `npm run build`                    | 197,9 kB de JavaScript (63,0 kB compactado), 4,0 kB de CSS                                                                       |
+| Chrome headless, câmera simulada   | Começar → carregamento → posicionamento → menu → modo livre, sem erro no console                                                 |
+| Requisições de rede nessa execução | Nenhuma fora do próprio site                                                                                                     |
+| Chrome headless, modo por toque    | Menu, lista de lições, calibragem (pulada) e lição 1 até o resultado, sem erro; toques programados deram 94 (7 perfeitos, 1 bom) |
+
+### Achados de 15/12
+
+- **As gravações de 17/11 não servem como fixtures.** Foram feitas no layout antigo. Reproduzidas no
+  layout v5, o bloco do tom dá 18 golpes (eram 20), o do bumbo 22, o da caixa 17 e o do chimbal **0**
+  (a peça mudou de lugar). Para gerar `tests/fixtures/` é preciso regravar no layout atual, seguindo
+  `tests/fixtures/README.md` (10 golpes limpos, golpes rápidos, mão parada, mão saindo do quadro, pouca luz).
+- A fumaça com câmera simulada não mostra mãos; o painel de posicionamento aparece e o app segue.
+
+### Ainda sem registro (precisa de pessoas e aparelhos)
+
+- Roteiro de 09/12 e golpe de lado nos pratos (acima).
+- PC 2 do Luigi e celulares (blocos acima).
+- Precisão com luz e fundo variados.
+- Usabilidade com SUS (`docs/entrega/roteiro-usabilidade-sus.md`).
+
 ## Registros
 
 ### 17/11 · Luca · PC, Chrome, janela 1896x926 · gravação `airbeat-landmarks-2026-11-17-22-24-54.json`
