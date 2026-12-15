@@ -2,7 +2,7 @@
 
 Bateria virtual em realidade aumentada que roda no navegador. A câmera frontal mostra o usuário como num espelho, uma bateria minimalista aparece à frente dele e ele toca com as próprias mãos, rastreadas pelo MediaPipe. Lições curtas ensinam pulsação e ritmo a iniciantes, com nota de precisão em milissegundos e calibragem de latência.
 
-Projeto Aplicado V (Realidade Virtual e Aumentada), UNDF, 2026.2. Profa. Cíntia da Costa Souza. Equipe de 3: Luca Matos Parente (rastreamento e detecção de golpes), Luigi Calovi Fonini (áudio, lições, sons) e [seu nome] (design, arte, documentação).
+Projeto Aplicado V (Realidade Virtual e Aumentada), UNDF, 2026.2. Profa. Cíntia da Costa Souza. Equipe de 2: Luca Matos Parente (rastreamento, detecção de golpes, design e arte) e Luigi Calovi Fonini (áudio, lições, sons, documentação).
 
 ## Antes de qualquer tarefa
 
@@ -141,7 +141,7 @@ npm run preview      # serve o build local
 3. **Manual (`docs/TESTES.md`):** checklist por dispositivo (navegador, câmera, FPS medido, latência percebida, observações). Mínimo: 2 computadores e 2 celulares (Chrome/Edge no PC, Chrome no Android; Safari no iPhone como verificação extra).
 4. **Fumaça opcional (Playwright, a partir da Fase 3):** Chromium com `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream` para conferir que o app carrega, pede a câmera e não gera erro no console. Isso não valida a detecção de mãos.
 5. **Desempenho:** painel de debug com FPS, tempo de cada detecção e estimativa de latência. Meta do XRD: pelo menos 24 FPS nos dispositivos de teste.
-6. **Usabilidade:** 5 a 8 pessoas do público (iniciantes), sem explicação prévia, observação + questionário SUS (meta de referência 68). Roteiro feito por [seu nome].
+6. **Usabilidade:** 5 a 8 pessoas do público (iniciantes), sem explicação prévia, observação + questionário SUS (meta de referência 68). Roteiro em `docs/entrega/roteiro-usabilidade-sus.md`; nota SUS com `node scripts/sus.js`.
 
 ## Etapas e marcos
 
@@ -196,8 +196,21 @@ Multiusuário, ranking, login, pedal de bumbo, MIDI, baquetas reais, leitura de 
 
 ## Estado atual (atualizar a cada sessão de trabalho)
 
-Última atualização: 09/12/2026, noite. Próxima entrega: Reunião de Controle de 10/12 (completar e testar;
-congelamento de funcionalidades). Depois: Fase 4, 17/12.
+Última atualização: 15/12/2026. Próxima entrega: **Marco 4, quinta 17/12** (documentação final em PDF,
+repositório, vídeo de 1 a 3 min, slides; links no Trello). Congelamento de funcionalidades já vale: só correção
+de bug e documentação. Lista completa e responsáveis em `docs/entrega/checklist-entrega.md`.
+
+### Entrega final (preparada em 15/12, branch `docs/entrega-final`)
+
+- Gerados em `docs/entrega/`: Documentação Final (Plano de Projeto, ABNT, `.docx` e `.pdf`), XRD v1.4 (`.docx` e
+  `.pdf`), slides (`.pptx`), `roteiro-video.md`, `roteiro-slides.md`, `roteiro-usabilidade-sus.md`,
+  `checklist-entrega.md`, `imagens/`. Campos amarelos nos `.docx` e laranja nos slides = `PREENCHER` (dependem de teste).
+- `scripts/sus.js` calcula a nota SUS (testado). README com tecnologias, manual de uso e créditos.
+- `docs/projeto/alteracoes-documentos-15-12.md`: o que falta nos originais e no Trello.
+- Verificação automática de 15/12: lint, 197 testes e build passam; fumaça no Chrome (câmera simulada e modo por
+  toque) sem erro e sem rede externa. Registrada em `docs/TESTES.md`.
+- As gravações de 17/11 não servem como fixtures (layout mudou; no v5 o chimbal dá 0 golpes): regravar.
+- Os `.docx` foram gerados por script (fora do repositório); o sumário e as listas têm números de página fixos.
 
 ### Feito
 
@@ -245,21 +258,20 @@ Golpe e clique são comparados no instante OUVIDO: `engine.heardTimeAt(perfMs)` 
 clique foi agendado; a calibragem mede o que sobra (detecção + pessoa). Golpes por câmera usam `hit.t` (relógio
 dos quadros); por toque, `performance.now()`.
 
-### Pendente para 10/12
+### Pendente para 17/12 (ver também o checklist da entrega)
 
-- [ ] Roteiro de 09/12 em `docs/TESTES.md` (alcance do prato e do chimbal é o maior risco).
+- [ ] Roteiro de 09/12 e golpe de lado em `docs/TESTES.md` (alcance do prato e do chimbal é o maior risco).
 - [ ] Aplicar `docs/projeto/alteracoes-documentos-19-11.md`, `-26-11.md` e `-09-12.md` (XRD 1.3, Mudanças 4 a 6,
       Trello). Confirmar as mudanças com o grupo.
 - [ ] Sem registro em `docs/TESTES.md`: roteiro de 26/11, PC 2 do Luigi, celulares.
-- [ ] Teste de precisão com luz e fundo variados; usabilidade com 5 a 8 pessoas e SUS (roteiro de [seu nome]).
-- [ ] Wireframes; avaliação por pares.
+- [ ] Teste de precisão com luz e fundo variados; usabilidade com 5 a 8 pessoas e SUS.
+- [ ] Wireframes (o PDF declara que não foram feitos antes da implementação); vídeo; links no Trello; licença do código.
 
-### Depois de 10/12 (só correção de bug e documentação)
+### Até 17/12 (só correção de bug e documentação)
 
 1. Corrigir o que os testes acharem.
-2. Fixtures: cortar `~/Downloads/airbeat-landmarks-2026-11-17-23-29-00.json` (tom 17–32 s, bumbo 32–47 s,
-   caixa 47–62 s, chimbal 62–79 s) em 4 arquivos com `expected` em `tests/fixtures/`.
-3. XRD final, licenças, slides e ensaio.
+2. Fixtures: regravar no layout v5 (as de 17/11 não servem mais), conforme `tests/fixtures/README.md`.
+3. Preencher os campos pendentes dos documentos e dos slides, gravar o vídeo, ensaiar.
 
 ### Decisões
 
