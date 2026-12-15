@@ -41,7 +41,7 @@ Campos `[PREENCHER]` e `[CONFIRMAR]` no PDF final (buscar por esses textos no `.
 
 - [ ] Capa e seção 1: link do vídeo e link do quadro do Trello.
 - [ ] 4.6: figuras de wireframes, se existirem (se não, o texto já declara que não foram feitos).
-- [ ] 5.1 e 5.5: confirmar com o grupo as Mudanças 4, 5 e 6, e a revisão dos PRs #16 a #21.
+- [ ] 5.1 e 5.5: confirmar com o grupo as Mudanças 4, 5 e 6.
 - [ ] 5.3: data do teste de usabilidade.
 - [ ] 5.4: captura do quadro do Trello (todas as colunas).
 - [ ] 5.6, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8: números dos testes T1 a T6.
