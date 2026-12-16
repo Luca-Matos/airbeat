@@ -196,7 +196,8 @@ Multiusuário, ranking, login, pedal de bumbo, MIDI, baquetas reais, leitura de 
 
 ## Estado atual (atualizar a cada sessão de trabalho)
 
-Última atualização: 15/12/2026. Próxima entrega: **Marco 4, quinta 17/12** (documentação final em PDF,
+Última atualização: 16/12/2026. **Decisão de 16/12:** sem novos testes; os documentos citam só os testes
+de uso qualitativos e o desempenho já medido. Falta: vídeo, links no Trello e na capa, ensaio. Próxima entrega: **Marco 4, quinta 17/12** (documentação final em PDF,
 repositório, vídeo de 1 a 3 min, slides; links no Trello). Congelamento de funcionalidades já vale: só correção
 de bug e documentação. Lista completa e responsáveis em `docs/entrega/checklist-entrega.md`.
 
@@ -258,20 +259,9 @@ Golpe e clique são comparados no instante OUVIDO: `engine.heardTimeAt(perfMs)` 
 clique foi agendado; a calibragem mede o que sobra (detecção + pessoa). Golpes por câmera usam `hit.t` (relógio
 dos quadros); por toque, `performance.now()`.
 
-### Pendente para 17/12 (ver também o checklist da entrega)
+### Pendente para 17/12
 
-- [ ] Roteiro de 09/12 e golpe de lado em `docs/TESTES.md` (alcance do prato e do chimbal é o maior risco).
-- [ ] Aplicar `docs/projeto/alteracoes-documentos-19-11.md`, `-26-11.md` e `-09-12.md` (XRD 1.3, Mudanças 4 a 6,
-      Trello). Confirmar as mudanças com o grupo.
-- [ ] Sem registro em `docs/TESTES.md`: roteiro de 26/11, PC 2 do Luigi, celulares.
-- [ ] Teste de precisão com luz e fundo variados; usabilidade com 5 a 8 pessoas e SUS.
-- [ ] Wireframes (o PDF declara que não foram feitos antes da implementação); vídeo; links no Trello; licença do código.
-
-### Até 17/12 (só correção de bug e documentação)
-
-1. Corrigir o que os testes acharem.
-2. Fixtures: regravar no layout v5 (as de 17/11 não servem mais), conforme `tests/fixtures/README.md`.
-3. Preencher os campos pendentes dos documentos e dos slides, gravar o vídeo, ensaiar.
+Ver `docs/entrega/checklist-entrega.md`.
 
 ### Decisões
 
