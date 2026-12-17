@@ -29,7 +29,7 @@ Tempo sugerido: 8 a 10 minutos, com a demonstração em 3.
 ## Slide 5: Decisões de design
 
 - **O que mostrar:** Baqueta do pulso ao dedão. Layout v5. Lições lentas a 60 BPM. Visual minimalista, uma cor por peça.
-- **O que falar:** Cada decisão veio de teste ou de retorno da professora. O layout mudou quatro vezes. As lições ficaram lentas (60 BPM, um golpe por vez) depois que a professora achou a lição 2 difícil e a 3 quase impossível.
+- **O que falar:** O layout mudou quatro vezes ao longo dos testes. As lições ficaram lentas (60 BPM, um golpe por vez) para o iniciante acertar.
 
 ## Slide 6: Decisões de tecnologia
 
