@@ -1,59 +1,64 @@
-# Roteiro do vídeo demonstrativo (1 minuto, estilo TikTok)
+# Roteiro do vídeo demonstrativo (cerca de 2min30)
 
-Exigência do Marco 4: vídeo de 1 a 3 minutos, com o link no Trello. Este roteiro tem **60 a 70
-segundos**, em cortes rápidos, legenda na tela em todos os trechos (muita gente assiste sem som) e
-um gancho nos 2 primeiros segundos.
+Exigência do Marco 4: vídeo de 1 a 3 minutos, com o link no Trello. Gravação da tela com narração ao
+vivo, em **3 blocos**. A única edição é juntar os blocos e cortar o começo e o fim de cada um. Sem
+legendas.
 
 ## Antes de gravar
 
-| Item          | Combinado                                                                                                                                                                                                                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Formato       | Vertical 9:16 (1080x1920) se for postar como Reels ou TikTok. Para o Trello, 16:9 também vale. Gravar em 16:9 e recortar o centro para 9:16 funciona, porque a bateria ocupa a tela toda.                                                                           |
-| O que gravar  | A **tela do computador** com o app aberto (a câmera espelhada com as mãos e as peças), usando gravador de tela (OBS, ou `Ctrl+Shift+5` no macOS, ou Barra de Jogos no Windows). Opcional: uma segunda câmera, do lado, mostrando a pessoa de corpo inteiro tocando. |
-| Luz e fundo   | Luz de frente (janela ou luminária atrás da câmera), fundo liso e sem outra pessoa atrás. É a condição em que o rastreamento funciona melhor.                                                                                                                       |
-| Posição       | A cerca de 1 metro da câmera, mãos na altura do peito, em posição de joinha. Roupa de manga curta ajuda a ver o pulso.                                                                                                                                              |
-| Áudio         | O som das peças vem do app (sintetizado, sem direitos autorais). Para a trilha de fundo, **só música própria ou CC0**; se não houver, sem trilha. Não usar música comercial.                                                                                        |
-| Navegador     | Chrome, janela em tela cheia (F11), aba só do AirBeat, sem notificações. Recarregar com `Ctrl+Shift+R` antes.                                                                                                                                                       |
-| Antes do take | Fazer a calibragem uma vez, para a nota sair justa. Ensaiar a lição 1 duas vezes.                                                                                                                                                                                   |
-| Duração       | Cortar para ficar entre 55 e 75 segundos. Nunca passar de 3 minutos (limite da disciplina).                                                                                                                                                                         |
+- Gravar a tela com o OBS, com o **áudio do computador e o microfone**. Usar fone de ouvido, para o som
+  do app não entrar duas vezes.
+- Chrome em tela cheia (F11), em https://luca-matos.github.io/airbeat/ (sem `?debug=1`), com as
+  notificações desligadas.
+- Luz de frente, fundo liso, cerca de 1 metro da câmera.
+- Fazer a calibragem uma vez antes, para o bloco 2 ir direto para a lição.
+- Deixar o mouse ao alcance. Errou uma frase? Respire e repita; só regrave o bloco se travar.
 
-## Roteiro cena a cena
+## Bloco 1: apresentação (cerca de 40 s)
 
-| #   | Tempo     | Imagem                                                                                          | Legenda na tela                                    | Fala (voz em off ou ao vivo)                                                                                                                                               |
-| --- | --------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 0:00–0:04 | Close nas mãos fechadas em joinha, batendo no ar. O som das peças toca. Corte seco para a tela. | **Bateria sem bateria.**                           | "Isto é uma bateria. Só que não existe."                                                                                                                                   |
-| 2   | 0:04–0:10 | A pessoa de frente para o notebook; a tela mostra ela com as peças coloridas na frente.         | Só câmera. Sem instalar nada.                      | "É o AirBeat: uma bateria em realidade aumentada que roda no navegador, só com a câmera."                                                                                  |
-| 3   | 0:10–0:18 | Abrir o link (mostrar a barra de endereço com HTTPS), clicar em **Começar**, tela Posicione-se. | Abre num link. Pede a câmera.                      | "Abre num link. Autoriza a câmera, levanta as mãos e ele já te encontra."                                                                                                  |
-| 4   | 0:18–0:28 | Modo livre. Bater em cada peça, uma por vez, com a peça acendendo. Depois as duas mãos juntas.  | 5 peças · 2 mãos · rastreadas pela câmera          | "Duas mãos, cinco peças: chimbal, caixa, tom, prato e bumbo. Cada golpe toca na hora."                                                                                     |
-| 5   | 0:28–0:34 | Ligar o metrônomo, subir o BPM com o **+**.                                                     | Metrônomo com andamento ajustável                  | "Dá para ligar o metrônomo e mudar o andamento."                                                                                                                           |
-| 6   | 0:34–0:48 | Lição 1: contorno descendo até a caixa, golpe, aparece **Perfeito!**; repetir 3 golpes.         | Lições com nota de precisão em milissegundos       | "E aqui está a parte que ensina: um contorno desce até a peça e você bate junto com o clique. O app mede o seu erro em milissegundos e diz se foi perfeito, bom ou errou." |
-| 7   | 0:48–0:55 | Tela de resultado (nota e "você costuma bater X ms antes/depois do clique").                    | Nota de 0 a 100 + tendência: adiantado ou atrasado | "No fim, a nota, e se você tende a adiantar ou atrasar."                                                                                                                   |
-| 8   | 0:55–1:02 | Mostrar rapidamente **Tocar sem câmera** (toque no celular ou clique) e o menu de calibragem.   | Sem câmera? Toca com o dedo. Calibra o atraso.     | "Sem câmera, dá para tocar com toque ou clique. E a calibragem ajusta o atraso do seu aparelho."                                                                           |
-| 9   | 1:02–1:08 | Tela final: logo/título, link e nomes.                                                          | **AirBeat** · luca-matos.github.io/airbeat         | "AirBeat. Projeto Aplicado V, UNDF. O link está na descrição."                                                                                                             |
+Tela: comece na tela inicial. Fale, clique em **Começar** e levante as mãos.
 
-Total: cerca de 68 segundos. Para ficar em exatamente 1 minuto, cortar a cena 5.
-
-## Texto de apoio para a postagem
-
-> Bateria virtual em realidade aumentada que roda no navegador, só com a câmera. Lições de ritmo com
-> nota de precisão em milissegundos. Projeto Aplicado V (UNDF 2026.2). Link: https://luca-matos.github.io/airbeat/
+> "Oi! Eu sou o Luca, e este é o AirBeat, meu projeto e do Luigi para Projeto Aplicado V, de Realidade
+> Virtual e Aumentada, na UNDF.
 >
-> #realidadeaumentada #bateria #musicalização #mediapipe #projetoaplicado
+> Aprender bateria é caro, faz barulho, e quem está começando não sabe se está no tempo. A nossa ideia é
+> treinar ritmo usando só a câmera. É um site: não instala nada e não precisa de nenhum equipamento.
+>
+> Vou clicar em Começar, mostrar as mãos... e pronto, ele já me achou."
 
-## Dicas de edição
+## Bloco 2: demonstração (cerca de 80 s)
 
-- Cortes a cada 3 a 6 segundos; nenhuma cena parada por mais de 8 segundos.
-- Legenda grande, com fundo escuro semitransparente, na parte de cima da tela (a parte de baixo
-  fica coberta pela interface do TikTok e do Reels).
-- Colocar uma seta ou círculo sobre a peça no primeiro golpe de cada cena para o olho achar o ponto.
-- Subir o volume dos sons das peças em relação à voz; ou dispensar a voz e deixar só legenda.
-- Exportar em MP4 (H.264). Subir no YouTube como **não listado** ou no Google Drive com acesso por
-  link, e colar o endereço no cartão do Trello e na tabela de links do `README.md`.
+Tela: **Modo livre**, depois **Lições** e a lição 1.
 
-## Plano B se o rastreamento falhar na gravação
+> "Isto é realidade aumentada: eu me vejo como num espelho, com a bateria na minha frente. Escolhemos RA
+> em vez de realidade virtual porque não precisa de óculos e eu continuo vendo as minhas mãos.
+>
+> Faço um joinha, e o dedão vira a baqueta. Caixa... tom... bumbo... chimbal... e prato. As duas mãos
+> funcionam ao mesmo tempo. _(toque um pouco, à vontade)_
+>
+> Quem rastreia as mãos é o MediaPipe, do Google. O vídeo fica só no computador, nada é enviado. E todos
+> os sons são gerados pelo próprio código, então não temos problema de direito autoral.
+>
+> Mas o principal é ensinar. São cinco lições curtas, e a experiência toda leva de 5 a 15 minutos. Vamos
+> para a primeira: o contorno desce até a peça e eu bato junto com o clique."
 
-1. Gravar com mais luz e com o fundo liso.
-2. Fazer vários takes de 20 segundos e usar o melhor de cada cena (o vídeo é montado, não precisa
-   ser contínuo).
-3. Se a câmera do notebook continuar ruim, gravar as cenas 4 a 7 no **modo por toque** em um
-   celular ou tablet (as peças respondem ao dedo) e deixar as cenas 1 a 3 com a câmera.
+_(Jogue a lição em silêncio, só com o som, até aparecer o resultado.)_
+
+> "Cada golpe recebe perfeito, bom ou errou, e no final sai a nota e se eu estou adiantando ou
+> atrasando. Também dá para calibrar o atraso, porque cada aparelho responde de um jeito."
+
+## Bloco 3: testes e encerramento (cerca de 30 s)
+
+Tela: menu ou modo livre.
+
+> "Três colegas testaram e gostaram, e o retorno ajudou: trocamos o prato e o chimbal de lugar e
+> melhoramos muito o atraso entre o golpe e o som.
+>
+> Se a câmera não funcionar, dá para tocar com o dedo ou o mouse. O link está no Trello. Obrigado!"
+
+_(Termine com uma virada na bateria.)_
+
+## Exportar
+
+MP4. Subir no YouTube como **não listado** ou no Google Drive com acesso por link, conferir em janela
+anônima e colar o link no Trello e na capa da Documentação Final.

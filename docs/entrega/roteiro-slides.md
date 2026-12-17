@@ -2,7 +2,7 @@
 
 Segue a ordem obrigatória do Marco 4: problema, público e objetivo; conceito e justificativa RV/RA; demonstração guiada; decisões de design e tecnologia; evidências de teste e resultados; limitações e aprendizados; melhorias futuras e perguntas.
 
-O arquivo `AirBeat - Apresentação Final.pptx` (nesta pasta) tem estes slides. Campos em laranja no slide são **PREENCHER**: dependem de testes ainda não feitos.
+O arquivo `AirBeat - Apresentação Final.pptx` (nesta pasta) tem estes slides.
 
 Tempo sugerido: 8 a 10 minutos, com a demonstração em 3.
 
@@ -29,7 +29,7 @@ Tempo sugerido: 8 a 10 minutos, com a demonstração em 3.
 ## Slide 5: Decisões de design
 
 - **O que mostrar:** Baqueta do pulso ao dedão. Layout v5. Lições lentas a 60 BPM. Visual minimalista, uma cor por peça.
-- **O que falar:** Cada decisão veio de teste ou de retorno da professora. O layout mudou quatro vezes. As lições ficaram lentas (60 BPM, um golpe por vez) depois que a professora achou a lição 2 difícil e a 3 quase impossível.
+- **O que falar:** O layout mudou quatro vezes ao longo dos testes. As lições ficaram lentas (60 BPM, um golpe por vez) para o iniciante acertar.
 
 ## Slide 6: Decisões de tecnologia
 
@@ -43,18 +43,18 @@ Tempo sugerido: 8 a 10 minutos, com a demonstração em 3.
 
 ## Slide 8: Resultados de desempenho e precisão
 
-- **O que mostrar:** PC 1 medido. PC 2 e celulares pendentes (marcados em laranja).
-- **O que falar:** PC 1 é o notebook do Luca. Preencher as linhas em laranja com as medições do PC 2 e dos celulares antes de apresentar. A meta do XRD é 24 FPS e 85% de detecção.
+- **O que mostrar:** Medições no notebook: FPS, detecção, áudio e golpes.
+- **O que falar:** Números medidos no notebook do Luca. A meta do XRD é 24 FPS e 85% de detecção. O atraso percebido melhorou muito.
 
-## Slide 9: Usabilidade (SUS) e feedback
+## Slide 9: Retorno de quem testou
 
-- **O que mostrar:** Todos os campos aguardam o teste com pessoas.
-- **O que falar:** Mostrar a média do SUS (referência 68), o número de participantes e as três falas mais úteis. Citar o que foi corrigido por causa do teste.
+- **O que mostrar:** Quem testou, avaliação e o que mudou.
+- **O que falar:** Três colegas testaram e gostaram. O retorno levou a inverter prato e chimbal e a cuidar do atraso. São testes de sensação, não numéricos.
 
 ## Slide 10: Critérios de sucesso do XRD
 
 - **O que mostrar:** Metas do XRD contra os resultados.
-- **O que falar:** Cada linha vem da seção Critérios de Sucesso do XRD. As laranjas dependem de testes que a equipe ainda precisa fazer.
+- **O que falar:** Cada linha vem da seção Critérios de Sucesso do XRD.
 
 ## Slide 11: Limitações e aprendizados
 

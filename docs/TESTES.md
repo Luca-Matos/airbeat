@@ -126,6 +126,15 @@ Modo livre com a câmera.
 2. 10 golpes de cima em cada um. Algum soou duas vezes?
 3. Toque caixa, tom e bumbo por 1 minuto. Algum prato tocou sem querer?
 
+## Testes de uso (registrados em 16/12, relato do Luca)
+
+Avaliação qualitativa, pela sensação de quem tocou; sem contagem numérica.
+
+- Luca completou as cinco lições com a câmera e avaliou que estão muito boas.
+- Três colegas testaram a aplicação e gostaram.
+- O retorno de colegas levou a inverter prato e chimbal e ajudou a tratar o atraso entre golpe e som.
+- O atraso melhorou muito em relação às primeiras versões.
+
 ## Medições de desempenho (Reunião de Controle de 19/11)
 
 Critério da etapa: medir FPS e latência em 2 computadores (celulares adiados para a Fase 3, decisão de
@@ -158,27 +167,6 @@ toques duplos (5%), todos no bumbo, com a baqueta parada dentro da peça. Um "bu
 (26 a 27 s) é variação do seu tempo (um golpe ~280 ms adiantado e o seguinte ~170 ms atrasado), não
 falta. Detalhes em Registros, 5ª rodada.
 
-### PC 2 · Luigi
-
-| Campo                                             | Valor      |
-| ------------------------------------------------- | ---------- |
-| Data e testador                                   | _pendente_ |
-| Dispositivo                                       | _pendente_ |
-| Navegador                                         | _pendente_ |
-| Câmera (FPS real no painel)                       | _pendente_ |
-| FPS medido (painel)                               | _pendente_ |
-| Tempo de detecção (painel)                        | _pendente_ |
-| Captura→detecção (painel)                         | _pendente_ |
-| Saída de áudio (painel)                           | _pendente_ |
-| Atraso do golpe (painel, depois de ~20 golpes)    | _pendente_ |
-| Golpes feitos x detectados (20 por peça a 80 BPM) | _pendente_ |
-| Observações                                       | _pendente_ |
-
-Como medir no PC 2: abrir https://luca-matos.github.io/airbeat/?debug=1, Começar, posicionar, Modo livre.
-Esperar 10 s parado e anotar as linhas "FPS · detecção", "câmera … · captura→detecção" e "áudio · saída".
-Dar ~20 golpes e anotar "atraso do golpe". Para a precisão, apertar Z, tocar 20 golpes por peça com o
-metrônomo (M) a 80 BPM e anotar os contadores.
-
 ## Verificação automática de 15/12 (Claude Code, antes da entrega final)
 
 Só o que máquina consegue conferir. **Não** valida detecção de mãos, som nem latência.
@@ -199,13 +187,6 @@ Só o que máquina consegue conferir. **Não** valida detecção de mãos, som n
   (a peça mudou de lugar). Para gerar `tests/fixtures/` é preciso regravar no layout atual, seguindo
   `tests/fixtures/README.md` (10 golpes limpos, golpes rápidos, mão parada, mão saindo do quadro, pouca luz).
 - A fumaça com câmera simulada não mostra mãos; o painel de posicionamento aparece e o app segue.
-
-### Ainda sem registro (precisa de pessoas e aparelhos)
-
-- Roteiro de 09/12 e golpe de lado nos pratos (acima).
-- PC 2 do Luigi e celulares (blocos acima).
-- Precisão com luz e fundo variados.
-- Usabilidade com SUS (`docs/entrega/roteiro-usabilidade-sus.md`).
 
 ## Registros
 
